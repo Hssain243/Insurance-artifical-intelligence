@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+pypdf
+scikit-learn
+langchain-openai
