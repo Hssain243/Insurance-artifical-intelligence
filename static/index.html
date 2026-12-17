@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coverly Insurance Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <span>Coverly</span>
+      </div>
+
+      <button class="new-chat" id="newChat">
+        <span>+</span> New chat
+      </button>
+
+      <nav class="history" id="history">
+        <p class="section-label">Recent</p>
+        <button class="history-item active">
+          <span class="history-dot"></span>
+          Insurance questions
+        </button>
+      </nav>
+
+      <div class="documents">
+        <p class="section-label">Documents</p>
+        <div id="documentList"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="icon-label" id="themeButton" title="Toggle theme">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div>
+          <h1>Insurance Assistant</h1>
+          <div class="status"><span></span> Knowledge base ready</div>
+        </div>
+        <div class="top-actions">
+          <nav class="view-nav" aria-label="Main views">
+            <button id="marketplaceButton" class="view-nav-button active">Plans</button>
+            <button id="dashboardButton" class="view-nav-button">Dashboard</button>
+            <button id="chatButton" class="view-nav-button">Chat</button>
+          </nav>
+          <select id="language" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ml">Malayalam</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="empty-state" id="emptyState">
+          <div class="welcome-icon">C</div>
+          <h2>How can I help you today?</h2>
+          <p>Ask a question from the uploaded insurance documents.</p>
+          <div class="category-grid" id="categoryGrid">
+            <button class="category-card" data-category="Health insurance">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=88" alt="Health insurance">
+              <span class="category-icon health">+</span>
+              <strong>Health</strong>
+              <small>Medical & hospitalization</small>
+            </button>
+            <button class="category-card" data-category="Life insurance">
+              <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=88" alt="Life insurance">
+              <span class="category-icon life">L</span>
+              <strong>Life</strong>
+              <small>Protection & financial planning</small>
+            </button>
+            <button class="category-card" data-category="Motor insurance">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=88" alt="Motor insurance">
+              <span class="category-icon motor">M</span>
+              <strong>Motor</strong>
+              <small>Car & motorcycle cover</small>
+            </button>
+            <button class="category-card" data-category="Travel insurance">
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=88" alt="Travel insurance">
+              <span class="category-icon travel">T</span>
+              <strong>Travel</strong>
+              <small>Trips, baggage & emergencies</small>
+            </button>
+            <button class="category-card" data-category="Home insurance">
+              <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=88" alt="Home insurance">
+              <span class="category-icon home">H</span>
+              <strong>Home</strong>
+              <small>Property & belongings</small>
+            </button>
+            <button class="category-card" data-category="Business insurance">
+              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=88" alt="Business insurance">
+              <span class="category-icon business">B</span>
+              <strong>Business</strong>
+              <small>Assets & liability cover</small>
+            </button>
+          </div>
+          <div class="suggestions">
+            <button>How do I file a claim?</button>
+            <button>What is not covered?</button>
+            <button>Compare health plans</button>
+            <button>Explain my premium</button>
+            <button>Renewal and grace period</button>
+            <button>Documents needed for a claim</button>
+          </div>
+          <div class="plan-section">
+            <div class="overview-heading">
+              <span>INSURANCE PLANS</span>
+              <h3>Explore available plan categories</h3>
+            </div>
+            <div class="plan-grid" id="planGrid">
+              <div class="overview-loading">Loading plans...</div>
+            </div>
+          </div>
+          <div class="pdf-overview" id="pdfOverview">
+            <div class="overview-heading">
+              <div>
+                <span>DOCUMENT OVERVIEW</span>
+                <h3>Short notes from insurance.pdf</h3>
+              </div>
+            </div>
+            <div class="overview-grid" id="overviewGrid">
+              <div class="overview-loading">Loading PDF notes...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <label class="attach-button" title="Upload PDF">
+            <input type="file" id="pdfInput" accept=".pdf" hidden>
+            <span>＋</span>
+          </label>
+          <textarea id="messageInput" rows="1" placeholder="Ask about insurance..." aria-label="Message"></textarea>
+          <button class="mic-button" type="button" title="Voice input">◉</button>
+          <button class="send-button" type="submit" aria-label="Send">➤</button>
+        </form>
+        <p class="disclaimer">Answers come from your uploaded documents. Confirm with your insurer.</p>
+      </footer>
+    </main>
+
+    <aside class="source-panel" id="sourcePanel">
+      <div class="source-header">
+        <div>
+          <span class="source-kicker">Source</span>
+          <h3 id="sourceTitle">Document excerpt</h3>
+        </div>
+        <button id="closeSource" aria-label="Close source panel">×</button>
+      </div>
+      <div class="source-content" id="sourceContent"></div>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
